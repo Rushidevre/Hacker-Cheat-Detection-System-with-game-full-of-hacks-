@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Detection - Gamebot Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f1419;
+            --bg-card: #1a1f2e;
+            --bg-hover: #252b3b;
+            --text-primary: #ffffff;
+            --text-secondary: #8b92a8;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --border-color: #2d3748;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1f2e 100%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--bg-card) !important;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            color: var(--accent-blue) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .container {
+            padding-top: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .form-control {
+            background: var(--bg-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background: var(--bg-hover);
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+        }
+
+        .form-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            border: none;
+            border-radius: 8px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline-secondary {
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 8px;
+        }
+
+        .alert {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            border-radius: 8px;
+        }
+
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box h6 {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .info-box p {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .range-value {
+            background: var(--bg-hover);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .navbar-text {
+            color: var(--text-secondary) !important;
+        }
+
+        .section-title {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--accent-blue);
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .preset-btn {
+            background: var(--bg-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preset-btn:hover {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('dashboard') }}">
+                <i class="fas fa-robot"></i> Gamebot Detector
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <span class="navbar-text me-3">
+                    <i class="fas fa-user"></i> {{ username }}
+                </span>
+                <a class="nav-link" href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Header -->
+                <div class="mb-4">
+                    <h1 class="section-title">
+                        <i class="fas fa-vial"></i>
+                        Test Bot Detection
+                    </h1>
+                    <p class="text-secondary">Enter gameplay metrics to test the bot detection system</p>
+                </div>
+
+                <!-- Info Box -->
+                <div class="info-box">
+                    <h6><i class="fas fa-info-circle"></i> How it works</h6>
+                    <p>The system uses both rule-based and machine learning approaches to detect bots. Enter realistic gameplay metrics to test the detection accuracy.</p>
+                </div>
+
+                <!-- Test Form -->
+                <div class="card">
+                    <div class="card-body">
+                        {% if error %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            {{ error }}
+                        </div>
+                        {% endif %}
+
+                        <form method="POST">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="player_id" class="form-label">Player ID</label>
+                                    <input type="text" class="form-control" id="player_id" name="player_id" value="test_player" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="reaction_time" class="form-label">
+                                        Reaction Time (seconds) 
+                                        <span class="range-value" id="rt_value">0.25</span>
+                                    </label>
+                                    <input type="range" class="form-range" id="reaction_time" name="reaction_time" 
+                                           min="0.01" max="1.0" step="0.01" value="0.25" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="accuracy" class="form-label">
+                                        Accuracy (%) 
+                                        <span class="range-value" id="acc_value">75%</span>
+                                    </label>
+                                    <input type="range" class="form-range" id="accuracy" name="accuracy" 
+                                           min="0" max="100" step="1" value="75" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="movement_speed" class="form-label">
+                                        Movement Speed 
+                                        <span class="range-value" id="speed_value">500</span>
+                                    </label>
+                                    <input type="range" class="form-range" id="movement_speed" name="movement_speed" 
+                                           min="100" max="1500" step="10" value="500" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="clicks_per_second" class="form-label">
+                                        Clicks per Second 
+                                        <span class="range-value" id="cps_value">5.0</span>
+                                    </label>
+                                    <input type="range" class="form-range" id="clicks_per_second" name="clicks_per_second" 
+                                           min="1" max="20" step="0.1" value="5.0" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Presets</label>
+                                    <div class="preset-buttons">
+                                        <button type="button" class="preset-btn" onclick="setPreset('human')">
+                                            <i class="fas fa-user"></i> Human
+                                        </button>
+                                        <button type="button" class="preset-btn" onclick="setPreset('bot')">
+                                            <i class="fas fa-robot"></i> Bot
+                                        </button>
+                                        <button type="button" class="preset-btn" onclick="setPreset('suspicious')">
+                                            <i class="fas fa-question"></i> Suspicious
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Run Detection
+                                </button>
+                                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Update range values
+        document.getElementById('reaction_time').addEventListener('input', function() {
+            document.getElementById('rt_value').textContent = this.value;
+        });
+
+        document.getElementById('accuracy').addEventListener('input', function() {
+            document.getElementById('acc_value').textContent = this.value + '%';
+        });
+
+        document.getElementById('movement_speed').addEventListener('input', function() {
+            document.getElementById('speed_value').textContent = this.value;
+        });
+
+        document.getElementById('clicks_per_second').addEventListener('input', function() {
+            document.getElementById('cps_value').textContent = this.value;
+        });
+
+        // Preset functions
+        function setPreset(type) {
+            const rt = document.getElementById('reaction_time');
+            const acc = document.getElementById('accuracy');
+            const speed = document.getElementById('movement_speed');
+            const cps = document.getElementById('clicks_per_second');
+
+            switch(type) {
+                case 'human':
+                    rt.value = 0.3;
+                    acc.value = 70;
+                    speed.value = 450;
+                    cps.value = 4.5;
+                    break;
+                case 'bot':
+                    rt.value = 0.05;
+                    acc.value = 98;
+                    speed.value = 1100;
+                    cps.value = 12;
+                    break;
+                case 'suspicious':
+                    rt.value = 0.15;
+                    acc.value = 85;
+                    speed.value = 700;
+                    cps.value = 8;
+                    break;
+            }
+
+            // Update displays
+            document.getElementById('rt_value').textContent = rt.value;
+            document.getElementById('acc_value').textContent = acc.value + '%';
+            document.getElementById('speed_value').textContent = speed.value;
+            document.getElementById('cps_value').textContent = cps.value;
+        }
+    </script>
+</body>
+</html>
